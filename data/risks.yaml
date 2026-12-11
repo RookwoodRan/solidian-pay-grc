@@ -212,3 +212,23 @@ risks:
       - "Privacy commitments embedded in vendor contracts at onboarding (CTL-026)"
     due_date: "2026-12-20"
     status: In Progress
+
+  - id: R-012
+    asset: AI-007
+    description: AI Governance Intake Triage Agent is granted excessive tool permissions or is manipulated via a malicious intake submission into skipping or mis-flagging a required risk review
+    inherent_likelihood: 4
+    inherent_impact: 4
+    inherent_score: 16
+    residual_likelihood: 2
+    residual_impact: 3
+    residual_score: 6
+    owner: AI Governance
+    controls: [CTL-014, CTL-015, CTL-016, CTL-019, CTL-020, CTL-038]
+    treatment: Mitigate
+    treatment_actions:
+      - "Scope the agent to read-only inventory access and ticket-create only; no write/approve/close permissions (CTL-016)"
+      - "Human-in-the-loop on every submission; agent output is advisory, never a final determination (CTL-016)"
+      - "Sanitize and classify intake-form text before it reaches the model; treat it as untrusted input (CTL-020)"
+      - "Sample decision logs and run periodic prompt-injection canary tests (CTL-015, CTL-038)"
+    due_date: "2026-12-11"
+    status: In Progress

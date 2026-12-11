@@ -16,6 +16,7 @@ Nothing here needs to be cloned or downloaded; every table renders in the browse
 3. Skim **[`exports/soc2-tsc-crosswalk.csv`](exports/soc2-tsc-crosswalk.csv)** for coverage and average maturity per Trust Services category.
 4. Read Section 7 of **[`docs/rfi-rfp/03-vendor-rfi-response.md`](docs/rfi-rfp/03-vendor-rfi-response.md)**; the certification-body independence reasoning.
 5. Skim the `notes:` fields in `data/controls.yaml` for what is deliberately **not** finished: one control is Not Started and fourteen are In Progress.
+6. Read **[`docs/agent-assessment-ai-007.md`](docs/agent-assessment-ai-007.md)**; a full intake-to-escalation risk assessment of an AI agent with tool/API access, mapped to MITRE ATLAS, the OWASP LLM Top 10, and this repository's first NIST SP 800-53 crosswalk.
 
 To go deeper: `data/controls.yaml` is the source of truth, `policy/rego/ai_deployment_gate.rego` is the policy-as-code gate, and the Actions tab shows CI validating every framework reference on each push.
 
@@ -31,6 +32,7 @@ To go deeper: `data/controls.yaml` is the source of truth, `policy/rego/ai_deplo
 | `oscal/` | An OSCAL 1.1.2 control catalog and a System Security Plan excerpt, generated from `data/controls.yaml` |
 | `workbook/` | The Excel workbook (asset inventory, AI inventory, control library, risk register, heat map, SOC 2 TSC crosswalk, certification-readiness tracker, live dashboard); generated from `data/` |
 | `docs/rfi-rfp/` | A complete RFI → RFP → vendor-response procurement lifecycle for selecting an ISO/IEC 42001 certification-body partner |
+| `docs/agent-assessment-ai-007.md` | A full agent risk assessment (scope, MITRE ATLAS and OWASP LLM Top 10 threat identification, NIST SP 800-53 control mapping, escalation decision) for `AI-007`, an agentic AI system with tool/API access |
 | `docs/case-study.md` | The narrative write-up of this project |
 | `.github/workflows/` | CI: validates the crosswalk, runs the policy tests, and fails if the committed generated artifacts are stale |
 | `CHANGELOG.md` | What changed between version 1.0 and this version |
@@ -103,6 +105,7 @@ CI runs the validation, the policy tests, and a check that regenerating from `da
 - SOC 2 control design across all five Trust Services Criteria categories, including Processing Integrity controls specific to payment processing and reconciliation
 - Multi-framework crosswalking (SOC 2, ISO 27001, ISO 42001, NIST AI RMF, NIST CSF) maintained consistently as the control set grows, with every reference traceable to the published text of the standard
 - AI governance: risk-tiering, impact assessment, human oversight design, fairness/drift monitoring, transparency, third-party AI oversight
+- Agentic AI security assessment: scoping agent trust boundaries and tool permissions, threat identification against MITRE ATLAS and the OWASP LLM Top 10, and escalation/decision-authority documentation
 - Controls-as-code with OPA/Rego, including a policy-based AI deployment gate
 - OSCAL-formatted control catalog and SSP generation
 - Risk modeling and heat-mapping (inherent/residual scoring)

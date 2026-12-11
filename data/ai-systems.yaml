@@ -96,3 +96,24 @@ ai_systems:
     owner: Operations
     controls: [CTL-014, CTL-018]
     evidence_required: ["Model card", "Pilot evaluation report"]
+
+  - id: AI-007
+    name: AI Governance Intake Triage Agent
+    purpose: >
+      Performs first-pass triage of new AI/ML use-case intake submissions:
+      checks required intake fields for completeness, flags submissions that
+      look high-risk (new third-party model, sensitive data categories, or
+      autonomous/agentic behavior), and opens a ticket for human review. Does
+      not approve, authorize, reject, or close any submission itself.
+    model_type: LLM agent with scoped tool/API access (foundation model + function-calling)
+    risk_level: High
+    data_inputs: ["AI/ML use-case intake form submissions (free text + structured fields)", "AI System Inventory (read-only)"]
+    data_outputs: ["Completeness and risk-flag summary", "Draft ticket in issue tracker", "Slack notification to #ai-governance-intake"]
+    human_oversight: HITL; advisory only; every submission results in a ticket for human review, no auto-approval, auto-rejection, or auto-close path exists
+    monitoring: ["Decision-log review (every tool call recorded as allowed, blocked, or escalated)", "Tool-call audit sampling", "Periodic prompt-injection canary testing"]
+    third_party: true
+    vendor: External foundation-model provider (see AS-011)
+    lifecycle_stage: Pilot
+    owner: AI Governance
+    controls: [CTL-014, CTL-015, CTL-016, CTL-019, CTL-020, CTL-038]
+    evidence_required: ["Agent standard defining tool/permission scope", "Decision-log sample", "Threat model and assessment record (docs/agent-assessment-ai-007.md)", "NIST SP 800-53 control mapping for tool-access scoping"]

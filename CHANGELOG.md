@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1: December 2026
+
+- Added `AI-007`, an AI Governance Intake Triage Agent, the first agentic system (tool/API access, not just a model) in the AI system inventory.
+- Added `docs/agent-assessment-ai-007.md`: a full intake-to-escalation risk assessment for that agent, scope and trust boundaries, threats mapped to MITRE ATLAS (AML.T0051, AML.T0053, AML.T0010) and the OWASP LLM Top 10 (2026 edition: LLM01, LLM02, LLM03, LLM04), inherent and residual risk, and an explicit escalation/decision-authority section.
+- Added this repository's first NIST SP 800-53 control mapping, scoped to the AI-007 assessment (AC-6, IA-5, AU-2, SC-7), rather than claimed as a repository-wide crosswalk.
+- Added `R-012` to the risk register, linked to `AI-007`.
+
 ## 2.0: October 2026
 
 A full rebuild. Version 1.0 was a single spreadsheet; this version is a small governance-engineering system generated from structured data.

@@ -3,7 +3,7 @@
     "uuid": "0768f25b-b1ad-5a21-ae5f-058f48699517",
     "metadata": {
       "title": "Solidian Pay Financial Technologies, Inc.: Unified Control Catalog",
-      "last-modified": "2026-11-11T02:36:00.548378+00:00",
+      "last-modified": "2026-12-11T14:45:09.898575+00:00",
       "version": "2.0.0",
       "oscal-version": "1.1.2",
       "remarks": "Fictional portfolio artifact. Controls are crosswalked to the AICPA SOC 2 Trust Services Criteria across all five categories (Security, Availability, Confidentiality, Processing Integrity, Privacy), and to ISO/IEC 27001:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 and NIST CSF 2.0; see props of class 'framework-mapping' on each control for the crosswalk, and props named 'soc2-category' for the Trust Services Criteria category each SOC 2 criterion belongs to. A reference is recorded only where the control itself satisfies it; controls are left unmapped against frameworks they do not address.",
