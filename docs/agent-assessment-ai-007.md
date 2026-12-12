@@ -26,6 +26,10 @@ This is a worked example of the assessment process an AI governance analyst runs
 | Excessive permissions | No | Inventory access is read-only; ticket and Slack access are both create-only, scoped identities, not the broad service accounts other systems use. |
 | Excessive autonomy | No | Every submission produces a ticket requiring human review before any authorization decision. There is no path from agent output to a production change. |
 
+**Data flow.**
+
+![Trust-boundary diagram for AI-007: an employee submits an AI/ML intake form across a trust boundary into the Solidian Pay network, where the AI-007 agent takes a read-only lookup against the AI System Inventory, logs every tool call to the decision log, creates a draft ticket, and posts a Slack notification; the draft ticket is routed to an AI Governance analyst in the human-approval boundary, who returns the final approve, reject, or escalate determination.](assets/ai007-data-flow.png)
+
 ## 2. Threat identification
 
 | Framework | ID | Technique / category | How it applies here |
